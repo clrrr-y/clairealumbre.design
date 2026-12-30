@@ -87,6 +87,36 @@
       clcLoanApplication: 'A simple inquiry form lets users share their contact details, choose a loan product and preferred branch, and describe their financing needs. A clear note explains that submitting isn’t loan approval, and a loan officer follows up with next steps.',
       accessibility: 'The site is fully responsive, with layouts that adapt for mobile, like the timeline switching to a vertical view and a hamburger menu that locks scrolling while open. Expandable panels and FAQs keep long pages easy to scan, while forms flag missing required fields before submitting. A consistent header with an always-visible Apply button makes it easy to start an application from any page.',
       outcome: 'Aspire CLC gives small business owners a clear, trustworthy place to explore financing, from comparing loans to finding the nearest branch. By answering common questions upfront and making the next step easy, the site helps borrowers apply with confidence. This project strengthened my skills in designing responsive websites that make complex information simple and approachable.'
+    },
+    budgyy: {
+      title: 'Budgyy',
+      type: 'MOBILE APP DESIGN',
+      tagline: 'See every day of spending at a glance.',
+      overview: 'Budgyy is a mobile-first, calendar-first expense tracker. Instead of long transaction lists, it shows spending right on a calendar, so users can see their good and heavy days at a glance. It also includes an adaptive daily budget, savings goals, a monthly recap, and a friendly piggy bank mascot that welcomes users and keeps the experience light.',
+      problem: 'Many people want to manage their money better but give up on budgeting quickly. Logging every expense feels tedious, most apps bury spending in long lists that are hard to make sense of, and people usually only notice they have overspent at the end of the month, when it is already too late to adjust.',
+      solution: 'Budgyy organizes spending around the calendar people already think in. Each day is shaded by how much was spent, and tapping a day opens it for quick logging and editing. An adaptive daily budget recalculates how much is left to spend each day, with an option to carry over what isn’t spent, while savings goals and a monthly recap show where the money went and how progress is going.',
+      challenge: 'The main challenge was making money feel calm and encouraging instead of stressful. The app had to show budgets, categories, and trends clearly while staying light and friendly for people who have never budgeted before, without turning a simple daily habit into a complicated finance tool.',
+      usercentric: 'I designed around the moment right after someone spends money. Logging starts from the day itself, with categories ready to tap, so adding an expense takes only seconds. Onboarding is short and personal: the piggy bank mascot asks what to call you, then helps you set a budget, with a simple explanation of what a budget is for first-time users. Short first-time tips explain each screen as it opens. Soft pinks and lavenders, glass-style icons, and a 3D piggy bank keep the experience warm rather than intimidating.',
+      accessibility: 'Amounts use clear, high-contrast numbers with consistent currency formatting, and calendar shading is backed by actual figures, so spending is never shown by color alone. Large tap targets, plain wording, and consistent navigation make the app easy to learn. All data stays on the device, and users can export their expenses to CSV at any time.',
+      usercentricVisual: 'budgyy/onboarding-name.webp',
+      usercentricAlt: 'Budgyy onboarding screen where the piggy bank mascot asks what to call the user',
+      outcome: 'Budgyy turns budgeting into a quick daily routine. By putting spending on a calendar, adapting the daily budget as plans change, and using a friendly mascot to set the tone, the app helps users stay aware of their money and build healthier habits. This project strengthened my ability to design data-driven experiences that feel friendly and approachable.'
+    },
+    'gut-brain-method': {
+      title: 'Gut-Brain Method',
+      type: 'WEB DESIGN',
+      tagline: 'Test first, treat second.',
+      overview: 'The Gut-Brain Method™ website is the online home of a registered-dietitian-led gut health practice founded by Ella Davar, RD. I redesigned the site to explain the method, help visitors match their symptoms to the right program, and guide them toward a 2-minute Gut Quiz or a gut health evaluation call.',
+      problem: 'People dealing with bloating, fatigue, skin flare-ups, or hormone issues often don’t realize these symptoms can be connected to their gut. The practice also offers a lot, including private programs for adults, women, and kids, specialist and founder-led options, a certification, books, and live classes. Without a clear structure, a first-time visitor could easily feel lost about where to start.',
+      solution: 'The revamp turns the homepage into a guided journey. It opens with the symptoms visitors already feel, then shows the method in three simple steps: a call with a dietitian, at-home lab testing, and a personalized plan. Four program cards help visitors find their fit, and two clear entry points, the Gut Quiz and a $49 evaluation call, give undecided visitors an easy next step.',
+      challenge: 'The main challenge was presenting a science-based, clinical service in a way that feels warm and approachable while still building trust. The homepage also had to bring together many offerings, from private programs to books and courses, without letting them compete with the main goal of starting a program.',
+      usercentric: 'I designed around the question visitors arrive with: why do I feel this way? Instead of leading with lab names or clinical terms, the homepage starts with familiar symptoms like brain fog, bloating, and stubborn weight, each linking to more information. Plain-language steps, “For adults,” “For women,” and “For kids” labels, and a “Most popular” badge help visitors recognize themselves and choose quickly.',
+      gbmHowItWorks: 'A three-step overview explains the method in plain language: tell a dietitian what’s going on, take an at-home stool test that measures five areas of gut health, and get a personalized nutrition and supplement plan.',
+      gbmPrograms: 'Four program cards for Gut Health, Hormones & Fertility, Vaginal Health, and Kids’ Gut Health follow the same structure, showing who each program is for, which tests are included, and a clear call to action. A banner below helps undecided visitors compare programs or book an evaluation call.',
+      gbmGuide: 'A simple toggle lets visitors choose who guides them, either a GBM-trained specialist or Ella Davar, RD herself. Both options use the same method and lab testing, so visitors can compare support levels without leaving the page.',
+      gbmBooks: 'A bookshelf section introduces Ella Davar, RD’s books and guides, giving visitors who aren’t ready for a program a lower-commitment way to learn the method at their own pace.',
+      accessibility: 'The site is fully responsive. On mobile, the symptom callouts stack into a single list of tappable cards, and program cards stack into one column without losing their structure. Generous spacing, readable type sizes, and a calm, nature-inspired palette make longer health content comfortable to read, while repeated calls to action keep the next step within reach.',
+      outcome: 'The redesigned Gut-Brain Method website gives visitors a clear path from “why do I feel this way?” to starting a personalized program. By leading with symptoms, simplifying the method into three steps, and organizing every offering around it, the site makes a clinical service feel approachable and trustworthy. This project strengthened my skills in redesigning content-heavy websites around a clear user journey.'
     }
   };
   const generic = 'Case-study details and project visuals will be added as the final research and screens are prepared.';
@@ -133,6 +163,15 @@
       put('[data-case-mfi-center-lending]', project.mfiCenterLending);
       put('[data-case-mfi-joining]', project.mfiJoining);
       put('[data-case-mfi-education]', project.mfiEducation);
+    }
+    const isGbm = params.get('project') === 'gut-brain-method';
+    currentCase.classList.toggle('uiux-case--budgyy', params.get('project') === 'budgyy');
+    currentCase.classList.toggle('uiux-case--gbm', isGbm);
+    if (isGbm) {
+      put('[data-case-gbm-how-it-works]', project.gbmHowItWorks);
+      put('[data-case-gbm-programs]', project.gbmPrograms);
+      put('[data-case-gbm-guide]', project.gbmGuide);
+      put('[data-case-gbm-books]', project.gbmBooks);
     }
     if (project.usercentricVisual) {
       const visual = document.querySelector('.uiux-story-section--usercentric-placeholder .uiux-story-visual');
