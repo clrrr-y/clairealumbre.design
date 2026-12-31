@@ -389,6 +389,10 @@ ul {
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
+.nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+.nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+.nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+
 /* ---------- Glass card ---------- */
 
 .glass-card {
@@ -4589,6 +4593,27 @@ body.about-page #tech-stack .about-page__tools-shell {
   font-size: 11px;
   line-height: 1.45;
   text-align: center;
+}
+
+.contact-cta__form .contact-cta__form-note {
+  margin: 0;
+  color: rgba(29, 29, 29, .68);
+  font-size: 13px;
+}
+
+.contact-cta__form-note a,
+.contact-cta__copy-message {
+  color: #111;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-cta__copy-message {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 .contact-cta--motion-ready .contact-cta__panel {

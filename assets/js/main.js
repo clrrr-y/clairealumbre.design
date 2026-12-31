@@ -558,6 +558,20 @@ if (hasGSAP && window.ScrollTrigger) {
   }
 
   const form = section.querySelector('[data-inquiry-form]');
+  const formNote = section.querySelector('[data-inquiry-note]');
+  const formStatus = section.querySelector('[data-inquiry-status]');
+  const copyButton = section.querySelector('[data-inquiry-copy]');
+  let inquiryText = '';
+
+  copyButton?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(inquiryText);
+      copyButton.textContent = 'Message copied';
+    } catch {
+      copyButton.textContent = 'Copying is blocked. Please copy it from the form';
+    }
+  });
+
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const values = new FormData(form);
@@ -568,5 +582,10 @@ if (hasGSAP && window.ScrollTrigger) {
     const subject = `Portfolio inquiry — ${name}`;
     const body = [`Name: ${name}`, `Email: ${email}`, `Service needed: ${service}`, '', 'What can I help you with?', message].join('\n');
     window.location.href = `mailto:clairealumbre@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Visitors without an email app would otherwise get no response at all.
+    inquiryText = `${subject}\n\n${body}`;
+    if (copyButton) copyButton.textContent = 'Copy your message';
+    if (formNote) formNote.hidden = true;
+    if (formStatus) formStatus.hidden = false;
   });
 })();
